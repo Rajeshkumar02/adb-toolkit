@@ -1,10 +1,12 @@
+<p align="center"><img src="docs/images/logo.svg" alt="ADB Toolkit logo" width="96"></p>
+
 # ADB Toolkit
 
 Manage an Android phone from your browser. ADB Toolkit is a small web app that runs on your own computer and uses `adb` to do the work: pair over Wi-Fi by QR code, manage apps and files, watch the screen live with sound, read logs and more.
 
 Built with React, Tailwind CSS and [shadcn/ui](https://ui.shadcn.com). Nothing is installed on the phone permanently, and nothing is sent to a cloud service.
 
-**Website:** <https://rajeshkumar02.github.io/adb-toolkit/>
+**[Website](https://rajeshkumar02.github.io/adb-toolkit/)** · **[User guide](https://rajeshkumar02.github.io/adb-toolkit/manual.html)**
 
 ![Live view of a phone screen with playback controls](docs/images/screenshots/live.png)
 
@@ -35,6 +37,8 @@ Light and dark themes are included.
 | ![Image preview with a Download button](docs/images/screenshots/preview.png) | ![Dialog explaining which switch to turn on](docs/images/screenshots/permission.png) |
 | **Logs** | **Dark theme** |
 | ![Log viewer filtered to crashes](docs/images/screenshots/logs.png) | ![Overview page in the dark theme](docs/images/screenshots/dark.png) |
+| **Screen** | **Developer** |
+| ![Screen page with the phone picture and buttons](docs/images/screenshots/screen.png) | ![Developer tools with a deep link and its result](docs/images/screenshots/developer.png) |
 
 The screenshots use the built-in pretend phone, so the data in them is made up.
 
@@ -147,7 +151,7 @@ src/pages/         one React component per page
 src/components/    shared components; ui/ holds the shadcn/ui components
 src/lib/           API client, live view player, helpers
 test/              pretend phone and end-to-end server tests
-docs/              project website and images
+docs/              website, user guide and images
 ```
 
 ## Contributing

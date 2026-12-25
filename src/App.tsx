@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import logo from "../docs/images/logo.svg"
 import { useTheme } from "next-themes"
 import { ActivityIcon, AppWindowIcon, CodeIcon, FolderIcon, MonitorPlayIcon, MoonIcon, PlugZapIcon, ScrollTextIcon, SlidersHorizontalIcon, SmartphoneIcon, SunIcon } from "lucide-react"
 import { ActionButton } from "@/components/common"
@@ -82,7 +83,11 @@ function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
   return (
     <Button variant="ghost" size="icon" aria-label="Switch theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-      {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
+      {resolvedTheme === "dark" ? (
+        <SunIcon key="sun" className="motion-safe:animate-in motion-safe:spin-in-90 motion-safe:zoom-in-50 motion-safe:duration-300" />
+      ) : (
+        <MoonIcon key="moon" className="motion-safe:animate-in motion-safe:spin-in-90 motion-safe:zoom-in-50 motion-safe:duration-300" />
+      )}
     </Button>
   )
 }
@@ -113,7 +118,7 @@ export function App() {
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" asChild>
                 <a href="#/connect">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"><SmartphoneIcon className="size-4" /></span>
+                  <img src={logo} alt="" className="size-8 shrink-0" />
                   <span className="font-semibold">ADB Toolkit</span>
                 </a>
               </SidebarMenuButton>
@@ -132,7 +137,7 @@ export function App() {
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3">
           <SidebarTrigger />
           <Separator orientation="vertical" className="data-vertical:h-4 data-vertical:self-center" />
-          <h1 className="truncate font-heading text-base font-semibold max-sm:hidden">{current.title}</h1>
+          <h1 key={current.id} className="enter truncate font-heading text-base font-semibold">{current.title}</h1>
           <div className="ml-auto flex min-w-0 items-center gap-2">
             {status && (
               <Badge variant={status.mdns ? "secondary" : "destructive"} className="max-md:hidden">
@@ -140,7 +145,7 @@ export function App() {
               </Badge>
             )}
             <Select value={serial ?? ""} onValueChange={select} disabled={!online.length}>
-              <SelectTrigger className="max-w-64" aria-label="Device"><SelectValue placeholder="No device" /></SelectTrigger>
+              <SelectTrigger className="max-w-36 sm:max-w-64" aria-label="Device"><SelectValue placeholder="No device" /></SelectTrigger>
               <SelectContent>
                 <SelectGroup>
                   {online.map((d) => (
@@ -166,32 +171,35 @@ export function App() {
               <AlertDescription>Install Android platform-tools, add it to PATH, then restart this app.</AlertDescription>
             </Alert>
           )}
-          {!Page ? (
-            <ConnectPage status={status} serial={serial} onSelect={select} />
-          ) : serial ? (
-            // Keyed by device so no page keeps another phone's data.
-            <Page key={serial} serial={serial} />
-          ) : (
-            status && (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon"><SmartphoneIcon /></EmptyMedia>
-                  <EmptyTitle>No device connected</EmptyTitle>
-                  <EmptyDescription>
-                    {waiting ? "Accept the debugging prompt on your phone to continue." : "Connect a phone to use this page."}
-                  </EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent>
-                  {waiting && (
-                    <ActionButton variant="outline" onClick={() => act(() => post("permission/reauthorize"), "Check your phone")}>
-                      Ask permission again
-                    </ActionButton>
-                  )}
-                  <Button asChild><a href="#/connect">Connect a device</a></Button>
-                </EmptyContent>
-              </Empty>
-            )
-          )}
+          {/* Keyed by page so each one slides in. */}
+          <div key={current.id} className="enter flex min-w-0 flex-col gap-4">
+            {!Page ? (
+              <ConnectPage status={status} serial={serial} onSelect={select} />
+            ) : serial ? (
+              // Keyed by device so no page keeps another phone's data.
+              <Page key={serial} serial={serial} />
+            ) : (
+              status && (
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon"><SmartphoneIcon /></EmptyMedia>
+                    <EmptyTitle>No device connected</EmptyTitle>
+                    <EmptyDescription>
+                      {waiting ? "Accept the debugging prompt on your phone to continue." : "Connect a phone to use this page."}
+                    </EmptyDescription>
+                  </EmptyHeader>
+                  <EmptyContent>
+                    {waiting && (
+                      <ActionButton variant="outline" onClick={() => act(() => post("permission/reauthorize"), "Check your phone")}>
+                        Ask permission again
+                      </ActionButton>
+                    )}
+                    <Button asChild><a href="#/connect">Connect a device</a></Button>
+                  </EmptyContent>
+                </Empty>
+              )
+            )}
+          </div>
         </div>
       </SidebarInset>
       <PermissionDialog devices={devices} />

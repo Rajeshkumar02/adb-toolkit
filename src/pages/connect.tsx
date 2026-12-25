@@ -58,15 +58,16 @@ function QrPairing({ state }: { state: Status["qr"] }) {
         <Skeleton className="size-60" />
       ) : state === "done" || state === "failed" ? (
         <div className="flex size-60 flex-col items-center justify-center gap-2 rounded-xl border border-dashed text-muted-foreground">
-          {state === "done" ? <CheckCircle2Icon className="size-10 text-primary" /> : <QrCodeIcon className="size-10" />}
+          {state === "done" ? <CheckCircle2Icon className="size-10 text-primary motion-safe:animate-in motion-safe:spin-in-45 motion-safe:zoom-in-0 motion-safe:duration-500" /> : <QrCodeIcon className="size-10" />}
           <span>{state === "done" ? "Device connected" : "This code no longer works"}</span>
         </div>
       ) : (
         // A QR code must stay dark-on-white to scan, in both themes.
-        <img className="size-60 rounded-xl border bg-white p-1" src={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`} alt="Pairing QR code" />
+        <img className="size-60 rounded-xl border bg-white p-1 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-500" src={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`} alt="Pairing QR code" />
       )}
       <Badge variant={state === "failed" ? "destructive" : state === "done" ? "default" : "secondary"}>
         {(state === "pairing" || state === "paired") && <Spinner data-icon="inline-start" />}
+        {state === "waiting" && <span data-icon="inline-start" className="size-1.5 rounded-full bg-current motion-safe:animate-ping" />}
         {QR_LABELS[state]}
       </Badge>
       <ol className="list-decimal pl-5 text-muted-foreground">
@@ -190,7 +191,7 @@ export function ConnectPage({ status, serial, onSelect }: { status?: Status; ser
                 </EmptyHeader>
               </Empty>
             ) : (
-              <ItemGroup>
+              <ItemGroup className="stagger">
                 {devices.map((d) => (
                   <Item key={d.serial} variant="outline">
                     <ItemMedia variant="icon">{d.wifi ? <WifiIcon /> : <CableIcon />}</ItemMedia>
@@ -259,9 +260,10 @@ export function ConnectPage({ status, serial, onSelect }: { status?: Status; ser
           <CardTitle>First time? Set up your phone</CardTitle>
           <CardDescription>Menu names differ a little between phone makers.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-3">
+        {/* Swipe through the steps on narrow screens. */}
+        <CardContent className="flex snap-x snap-mandatory gap-4 overflow-x-auto sm:grid sm:grid-cols-3">
           {GUIDE.map((step) => (
-            <figure key={step.title} className="flex flex-col gap-2">
+            <figure key={step.title} className="flex w-4/5 shrink-0 snap-center flex-col gap-2 sm:w-auto">
               <img src={step.image} alt={step.title} className="mx-auto w-full max-w-56" />
               <figcaption>
                 <div className="font-medium">{step.title}</div>

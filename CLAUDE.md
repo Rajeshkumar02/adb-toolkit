@@ -57,6 +57,10 @@ The fake cannot show how a real phone behaves. Vendors differ: for example, some
 
 `docs/` is the website at <https://rajeshkumar02.github.io/adb-toolkit/>, published from the `gh-pages` branch. After committing a change to `docs/`, run `git subtree push --prefix docs origin gh-pages`.
 
+- `index.html` is the landing page and `manual.html` the user guide. Both use `site.css` and `site.js`.
+- The guide describes the UI in words and places numbered markers on the screenshots by percentage. When a page changes, update its text, retake the screenshot (1360 × 860) and move the markers.
+- The logo is `images/logo.svg`; `images/apple-touch-icon.png` is the same drawing at 180 × 180.
+
 ## Do not commit
 
 `dist/`, `vendor/`, `saved-devices.json` (holds the user's phone addresses).

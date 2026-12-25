@@ -247,7 +247,7 @@ export function AppsPage({ serial }: { serial: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Input className="max-w-72" placeholder="Find a package" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <Input className="sm:max-w-72" placeholder="Find a package" value={query} onChange={(e) => setQuery(e.target.value)} />
         <ToggleGroup type="single" variant="outline" spacing={0} value={filter} onValueChange={(v) => v && setFilter(v)}>
           <ToggleGroupItem value="user">Installed</ToggleGroupItem>
           <ToggleGroupItem value="system">System</ToggleGroupItem>
@@ -281,7 +281,7 @@ export function AppsPage({ serial }: { serial: string }) {
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="stagger-rows">
             {rows.map((a) => (
               <TableRow key={a.name}>
                 <TableCell className="whitespace-normal">

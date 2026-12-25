@@ -169,7 +169,7 @@ function Viewer({ serial }: { serial: string }) {
             <AlertDescription>{notice}</AlertDescription>
           </Alert>
         )}
-        <div ref={stage} className="flex min-h-[60vh] items-center justify-center rounded-xl bg-muted p-2 fullscreen:rounded-none fullscreen:bg-black">
+        <div ref={stage} className="flex min-h-[45vh] items-center justify-center sm:min-h-[60vh] rounded-xl bg-muted p-2 fullscreen:rounded-none fullscreen:bg-black">
           {state === "stopped" && (
             <Button size="lg" onClick={() => start()}><PlayIcon data-icon="inline-start" />Start live view</Button>
           )}
@@ -235,7 +235,7 @@ function Viewer({ serial }: { serial: string }) {
                 <Button variant={recording ? "destructive" : "outline"} disabled={state !== "playing"} onClick={record}>
                   <VideoIcon data-icon="inline-start" />{recording ? "Stop recording" : "Record"}
                 </Button>
-                {recording && <Badge variant="destructive">Recording</Badge>}
+                {recording && <Badge variant="destructive" className="motion-safe:animate-pulse">Recording</Badge>}
               </div>
             </FieldGroup>
           </CardContent>

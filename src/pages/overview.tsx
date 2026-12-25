@@ -49,7 +49,7 @@ function Stats({ data }: { data: Overview }) {
   const { battery, memory, storage, cpu } = data
   const disk = storage[0]
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       <Stat title="Battery" icon={<BatteryMediumIcon />} value={battery ? `${battery.level}%` : "—"} percent={battery?.level ?? null}>
         {battery && (
           <div className="flex flex-wrap gap-1">
@@ -91,7 +91,7 @@ function DeviceFacts({ data }: { data: Overview }) {
     <Card>
       <CardHeader><CardTitle>Device</CardTitle></CardHeader>
       <CardContent>
-        <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:gap-x-6 xl:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label} className="min-w-0">
               <dt className="text-muted-foreground">{label}</dt>
@@ -133,9 +133,9 @@ function Processes({ serial }: { serial: string }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>PID</TableHead>
+            <TableHead className="max-sm:hidden">PID</TableHead>
             <TableHead>Name</TableHead>
-            <TableHead>User</TableHead>
+            <TableHead className="max-sm:hidden">User</TableHead>
             <TableHead className="text-right">CPU %</TableHead>
             <TableHead className="text-right">Memory</TableHead>
           </TableRow>
@@ -143,9 +143,9 @@ function Processes({ serial }: { serial: string }) {
         <TableBody>
           {rows.map((p) => (
             <TableRow key={p.pid}>
-              <TableCell className="tabular-nums">{p.pid}</TableCell>
-              <TableCell className="max-w-80 truncate">{p.name}</TableCell>
-              <TableCell>{p.user}</TableCell>
+              <TableCell className="tabular-nums max-sm:hidden">{p.pid}</TableCell>
+              <TableCell className="max-w-36 truncate sm:max-w-80">{p.name}</TableCell>
+              <TableCell className="max-sm:hidden">{p.user}</TableCell>
               <TableCell className="text-right tabular-nums">{p.cpu.toFixed(1)}</TableCell>
               <TableCell className="text-right tabular-nums">{bytes(p.memory)}</TableCell>
             </TableRow>

@@ -84,7 +84,7 @@ export function SettingsPage({ serial }: { serial: string }) {
   return (
     <div className="flex flex-col gap-4">
       <ErrorAlert message={error} />
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="stagger grid items-start gap-4 lg:grid-cols-2">
         {data ? <Display serial={serial} settings={data} onChanged={reload} /> : !error && <Skeleton className="h-64" />}
         {data && (
           <Card>

@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide — ADB Toolkit</title>
+<meta name="description" content="How to install ADB Toolkit, connect an Android phone and use every page, with numbered screenshots.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  html { scroll-padding-top: 5rem; }
+  .bar .wrap, .doc, footer .wrap { width: min(76rem, 100% - 2.5rem); }
+  .doc { display: grid; gap: 1rem 3.5rem; padding-bottom: 4rem; }
+  @media (min-width: 62rem) { .doc { grid-template-columns: 15rem minmax(0, 1fr); } }
+
+  /* ---------- contents ---------- */
+  .toc { align-self: start; margin-top: 1.25rem; }
+  .toc summary { padding: .7rem 1rem; border: 1px solid var(--line); border-radius: .7rem; font-weight: 600; cursor: pointer; }
+  .toc ul { margin: .6rem 0 0; padding: 0; list-style: none; }
+  .toc a { display: block; padding: .3rem .75rem; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s, padding .2s var(--ease); }
+  .toc a:hover { color: var(--text); padding-left: 1rem; }
+  .toc a.active { border-color: var(--accent); color: var(--text); font-weight: 600; }
+  @media (min-width: 62rem) {
+    .toc { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow: auto; margin-top: 3rem; }
+    .toc summary { display: none; }
+  }
+  .search { width: 100%; margin-top: .75rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); color: var(--text); font: inherit; font-size: .95rem; }
+
+  /* ---------- text ---------- */
+  article { min-width: 0; }
+  article > header { padding-block: clamp(2rem, 5vw, 3rem) 1rem; }
+  article h1 { font-size: clamp(2.1rem, 6vw, 3rem); }
+  article > header p { margin-top: .75rem; max-width: 42rem; }
+  article section { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+  article h2 { display: flex; align-items: center; gap: .7rem; }
+  article h2 svg { flex: none; width: 2.3rem; height: 2.3rem; padding: .45rem; border-radius: .65rem; background: color-mix(in srgb, var(--accent) 13%, transparent); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  article h3 { margin-top: 2rem; }
+  article p, article ul, article ol { max-width: 46rem; }
+  article p { margin-top: .8rem; }
+  article li { margin-top: .35rem; }
+  .table { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: .8rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .6rem .9rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; background: var(--surface); }
+  td:first-child { font-weight: 600; min-width: 8rem; }
+  .note { margin-top: 1.25rem; max-width: 46rem; padding: .8rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .6rem; background: var(--surface); }
+  .note p { margin: 0; }
+  .note.warn { border-left-color: #d97706; }
+  kbd { padding: .05rem .4rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: .35rem; background: var(--surface); font-size: .88em; }
+  dt { margin-top: 1rem; font-weight: 700; }
+  dd { margin: .2rem 0 0; color: var(--muted); max-width: 46rem; }
+
+  details.qa { max-width: 46rem; margin-top: .6rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--bg); transition: border-color .2s; }
+  details.qa[open] { border-color: var(--accent); }
+  details.qa summary { padding: .75rem 1rem; font-weight: 600; cursor: pointer; }
+  details.qa > :not(summary) { margin: 0; padding: 0 1rem .9rem; }
+  details.qa ul { padding-left: 2.2rem; }
+  @media (prefers-reduced-motion: no-preference) { details.qa[open] > :not(summary) { animation: rise .35s var(--ease); } }
+
+  /* ---------- the path from browser to phone ---------- */
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; max-width: none; }
+  .path li { margin: 0; flex: 1 1 9rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); text-align: center; }
+  .path li span { display: block; color: var(--muted); font-size: .85rem; }
+  .path i { flex: none; width: 2rem; height: 3px; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px); }
+  @media (prefers-reduced-motion: no-preference) { .path i { animation: march .7s linear infinite; } }
+  @keyframes march { to { background-position: 11px 0; } }
+  @media (max-width: 40rem) { .path { flex-direction: column; align-items: stretch; } .path li { flex: none; } .path i { align-self: center; rotate: 90deg; } }
+
+  /* ---------- drawings ---------- */
+  ol.guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem; max-width: none; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  ol.guides li { margin: 0; text-align: center; }
+  ol.guides img { width: min(12rem, 70%); margin: 0 auto .8rem; filter: drop-shadow(0 18px 20px var(--shadow)); }
+
+  /* ---------- numbered screenshots ---------- */
+  figure.annotated { margin: 1.75rem 0 0; }
+  .annotated .window .zoom { display: block; }
+  .annotated figcaption { margin-top: 1rem; }
+  ol.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .5rem; max-width: none; margin: 0; padding: 0; list-style: none; counter-reset: mark; }
+  ol.legend li { position: relative; margin: 0; padding: .65rem .8rem .65rem 2.9rem; border: 1px solid var(--line); border-radius: .7rem; counter-increment: mark; font-size: .95rem; transition: border-color .2s, background .2s; }
+  ol.legend li::before { content: counter(mark); position: absolute; left: .75rem; top: .75rem; display: grid; place-content: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: #e11d48; color: #fff; font-size: .75rem; font-weight: 700; }
+  ol.legend li.lit { border-color: #4f46e5; background: color-mix(in srgb, #4f46e5 9%, transparent); }
+  ol.legend li.lit::before { background: #4f46e5; }
+  ol.legend b { display: block; }
+  .hint { font-size: .88rem; }
+  .none { padding-block: 3rem; }
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-connect" viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.8a8 8 0 0 1 11 0M10 16.5a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r=".8"/></symbol>
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M10 8l5 2.5-5 2.5z"/></symbol>
+  <symbol id="i-logs" viewBox="0 0 24 24"><path d="M5 6h14M5 10h9M5 14h14M5 18h7"/></symbol>
+  <symbol id="i-developer" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17v.5"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" width="32" height="32" alt="">
+      ADB Toolkit
+    </a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav id="nav" class="main" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="manual.html" class="active" aria-current="page">User guide</a>
+      <a href="https://github.com/Rajeshkumar02/adb-toolkit" data-repo>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <details class="toc" open>
+    <summary>Contents</summary>
+    <input class="search" type="search" placeholder="Search the guide" aria-label="Search the guide">
+    <nav aria-label="Contents">
+      <ul>
+        <li><a href="#about">What it is</a></li>
+        <li><a href="#install">Install and start</a></li>
+        <li><a href="#phone">Get your phone ready</a></li>
+        <li><a href="#connect">Connect</a></li>
+        <li><a href="#window">Finding your way</a></li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#files">Files</a></li>
+        <li><a href="#screen">Screen</a></li>
+        <li><a href="#live">Live view</a></li>
+        <li><a href="#logs">Logs</a></li>
+        <li><a href="#developer">Developer</a></li>
+        <li><a href="#settings">Device settings</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#words">Words used</a></li>
+      </ul>
+    </nav>
+  </details>
+
+  <article>
+    <header>
+      <h1>User guide</h1>
+      <p class="muted">Everything on every page, in order: install it, connect your phone, then use it. The red numbers on each screenshot match the list under it. Select a screenshot to enlarge it.</p>
+    </header>
+
+    <section id="about">
+      <h2><svg aria-hidden="true"><use href="#i-info"/></svg>What it is</h2>
+      <p>ADB Toolkit is a web page that runs on your own computer and controls an Android phone. It does the work with <code>adb</code>, the Android Debug Bridge tool from Google, so you do not have to type commands.</p>
+      <ul class="path">
+        <li><b>Your browser</b><span>what you see and click</span></li>
+        <i aria-hidden="true"></i>
+        <li><b>ADB Toolkit</b><span>a small program on your computer</span></li>
+        <i aria-hidden="true"></i>
+        <li><b>adb</b><span>Google's tool for talking to phones</span></li>
+        <i aria-hidden="true"></i>
+        <li><b>Your phone</b><span>over USB or Wi-Fi</span></li>
+      </ul>
+      <p>Nothing is installed permanently on the phone, there is no account, and nothing is sent to a cloud service.</p>
+    </section>
+
+    <section id="install">
+      <h2><svg aria-hidden="true"><use href="#i-install"/></svg>Install and start</h2>
+      <p>You need:</p>
+      <ul>
+        <li><a href="https://nodejs.org">Node.js</a> 20.19 or newer (or 22.12 or newer).</li>
+        <li><a href="https://developer.android.com/tools/releases/platform-tools">Android platform-tools</a>, with <code>adb</code> on your PATH. Run <code>adb version</code> in a terminal to check.</li>
+        <li>Chrome or Edge, if you want Live view. The other pages work in any current browser.</li>
+        <li>An Android phone. Pairing over Wi-Fi needs Android 11 or newer; older phones can start with a USB cable.</li>
+      </ul>
+      <p>In a terminal:</p>
+      <div class="code">
+<pre><code data-clone>git clone https://github.com/Rajeshkumar02/adb-toolkit.git
+cd adb-toolkit
+npm install
+npm run build
+npm start</code></pre>
+        <button class="copy" type="button">Copy</button>
+      </div>
+      <p>The app opens at <code>http://127.0.0.1:5177</code>. Only the computer it runs on can reach it. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop it.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">If you want to</th><th scope="col">Do this</th></tr></thead>
+          <tbody>
+            <tr><td>Start on Windows without typing</td><td>Double-click <code>Start ADB QR.bat</code>. It installs and builds the first time.</td></tr>
+            <tr><td>Try it without a phone</td><td>Run <code>npm run demo</code>. It uses a pretend phone with sample data.</td></tr>
+            <tr><td>Use another port</td><td>Set the <code>PORT</code> environment variable.</td></tr>
+            <tr><td>Not open a browser</td><td>Set <code>NO_OPEN=1</code>.</td></tr>
+            <tr><td>Update to a newer version</td><td>Run <code>git pull</code>, <code>npm install</code> and <code>npm run build</code>, then start it again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="phone">
+      <h2><svg aria-hidden="true"><use href="#i-screen"/></svg>Get your phone ready</h2>
+      <p>You do this once. Menu names differ a little between phone makers.</p>
+      <ol class="guides">
+        <li><img src="images/guides/developer-options.svg" width="240" height="340" alt="Build number being tapped on the About phone screen"><b>1. Unlock Developer options</b><p>Open Settings, then About phone. Tap <b>Build number</b> 7 times.</p></li>
+        <li><img src="images/guides/wireless-debugging.svg" width="240" height="340" alt="Debugging switches turning on in Developer options"><b>2. Turn on debugging</b><p>In Developer options, turn on <b>Wireless debugging</b> or <b>USB debugging</b>.</p></li>
+        <li><img src="images/guides/pair-qr.svg" width="240" height="340" alt="Phone scanning the QR code"><b>3. Allow the computer</b><p>Pair from the Connect page, or accept the prompt that appears when you plug in USB.</p></li>
+      </ol>
+      <div class="note"><p>Some phone makers block taps and permission changes until you turn on one more switch. See <a href="#permissions">Permissions</a>.</p></div>
+    </section>
+
+    <section id="connect">
+      <h2><svg aria-hidden="true"><use href="#i-connect"/></svg>Connect</h2>
+      <p>This is the first page. Put the phone and the computer on the same Wi-Fi, then pick a way to connect.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Connect"><span class="pinned" data-shot="connect"><img src="images/screenshots/connect.png" width="1360" height="860" loading="lazy" alt="Connect page"><i style="left:20%;top:20.23%">1</i><i style="left:24.12%;top:37.91%">2</i><i style="left:28.63%;top:54.88%">3</i><i style="left:28.13%;top:70.93%">4</i><i style="left:49.41%;top:22.27%">5</i><i style="left:50.44%;top:35.81%">6</i><i style="left:98.4%;top:43.95%">7</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Ways to connect</b>QR code, Pairing code or Manual.</li>
+          <li><b>QR code</b>On the phone, open Developer options → Wireless debugging → Pair device with QR code, and scan this.</li>
+          <li><b>What is happening</b>The status of the pairing (see the table below).</li>
+          <li><b>New QR code</b>Makes a fresh code. A code stops working after 2 minutes.</li>
+          <li><b>Your phones</b>Each phone with its state and battery. <em>Select</em> the one to work with. A USB phone offers <em>Switch to Wi-Fi</em>; a wireless one offers <em>Disconnect</em>.</li>
+          <li><b>Disconnect all / Restart adb</b>Restart adb when a phone does not appear.</li>
+          <li><b>Activity</b>Messages from pairing and connecting. Read them when something fails.</li>
+        </ol></figcaption>
+      </figure>
+
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Waiting for scan</td><td>The code is ready. Scan it with the phone.</td></tr>
+            <tr><td>Pairing…</td><td>The phone was found and is being paired.</td></tr>
+            <tr><td>Paired, finding port…</td><td>Paired. The app is looking for the port to connect to.</td></tr>
+            <tr><td>Paired. Port needed</td><td>Type the <em>IP address &amp; Port</em> shown on the phone's Wireless debugging screen.</td></tr>
+            <tr><td>Connected</td><td>Ready to use.</td></tr>
+            <tr><td>Failed or expired</td><td>Press New QR code.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Pairing code, when the QR code does not work</h3>
+      <ol>
+        <li>On the phone, open Wireless debugging → <b>Pair device with pairing code</b>.</li>
+        <li>On the <b>Pairing code</b> tab, type the address shown in that pop-up and the 6-digit code, then press <b>Pair</b>.</li>
+        <li>Type the address from the main Wireless debugging screen into <b>Connect IP:port</b> and press <b>Connect</b>. The two ports are different.</li>
+      </ol>
+      <h3>Manual, for a phone you have paired before</h3>
+      <p>Type the phone's IP address and press <b>Find port and connect</b>. The phone should show its Wireless debugging screen. The search can take about 30 seconds. Phones you used before are listed under <b>Recent devices</b>.</p>
+      <h3>With a USB cable</h3>
+      <p>Turn on USB debugging, plug in the cable and tap <b>Allow</b> on the phone. The phone appears in the list. Press <b>Switch to Wi-Fi</b> if you then want to unplug it.</p>
+    </section>
+
+    <section id="window">
+      <h2><svg aria-hidden="true"><use href="#i-window"/></svg>Finding your way</h2>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="The window"><span class="pinned" data-shot="layout"><img src="images/screenshots/overview.png" width="1360" height="860" loading="lazy" alt="The app window with its sidebar and top bar"><i style="left:18.46%;top:7.91%">1</i><i style="left:20.74%;top:7.38%">2</i><i style="left:83.23%;top:6.92%">3</i><i style="left:91.62%;top:7.62%">4</i><i style="left:97.94%;top:7.62%">5</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Pages</b>Choose what to do. The sections below follow the same order.</li>
+          <li><b>Show or hide the sidebar</b>On a narrow window this opens the menu.</li>
+          <li><b>mDNS badge</b>“Ready” means the computer can find phones on the network, which QR pairing needs.</li>
+          <li><b>Phone picker</b>Every page works on the phone chosen here.</li>
+          <li><b>Theme</b>Switch between light and dark.</li>
+        </ol></figcaption>
+      </figure>
+      <p>The result of each action appears as a short message in the corner. Anything that could lose data asks you to confirm first.</p>
+    </section>
+
+    <section id="overview">
+      <h2><svg aria-hidden="true"><use href="#i-overview"/></svg>Overview</h2>
+      <p>How the phone is doing right now.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Overview"><span class="pinned" data-shot="overview"><img src="images/screenshots/overview.png" width="1360" height="860" loading="lazy" alt="Overview page"><i style="left:81.94%;top:11.16%">1</i><i style="left:19.85%;top:13.72%">2</i><i style="left:98.4%;top:34.88%">3</i><i style="left:40.84%;top:85.12%">4</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Refresh every 5 s</b>Keeps the numbers current. Turn it off to hold them still.</li>
+          <li><b>Battery, memory, storage, CPU</b>With battery charging state, temperature and health.</li>
+          <li><b>Device</b>Model, Android version, security patch, build, serial number, screen size, uptime and IP address.</li>
+          <li><b>Diagnostics</b>Processes (sort by memory or CPU), Properties (search them) and Reports.</li>
+        </ol></figcaption>
+      </figure>
+      <p>Under <b>Reports</b>, pick one of 17 (memory, battery, activities, Wi-Fi and so on) and press <b>Run</b>. You can show only the lines containing a word, copy the report or download it.</p>
+    </section>
+
+    <section id="apps">
+      <h2><svg aria-hidden="true"><use href="#i-apps"/></svg>Apps</h2>
+      <p>Everything installed on the phone, listed by package name.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Apps"><span class="pinned" data-shot="apps"><img src="images/screenshots/apps.png" width="1360" height="860" loading="lazy" alt="Apps page"><i style="left:31.18%;top:6.98%">1</i><i style="left:45.1%;top:6.98%">2</i><i style="left:81.22%;top:6.98%">3</i><i style="left:91.12%;top:6.98%">4</i><i style="left:19.41%;top:27.38%">5</i><i style="left:91.62%;top:23.43%">6</i><i style="left:98.4%;top:27.38%">7</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Find a package</b>Type part of the name.</li>
+          <li><b>Filter</b>Apps you installed, system apps, disabled apps, or all.</li>
+          <li><b>Trim all caches</b>Removes every app's cached files. Data and accounts stay.</li>
+          <li><b>Install APK</b>One or several files. You can update an installed app, allow a downgrade or grant permissions at once.</li>
+          <li><b>Package name</b>Opens the app's details.</li>
+          <li><b>Launch</b>Starts the app on the phone.</li>
+          <li><b>Details</b>The same panel as selecting the name.</li>
+        </ol></figcaption>
+      </figure>
+
+      <h3>App details</h3>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="App details"><span class="pinned" data-shot="app-details"><img src="images/screenshots/app-details.png" width="1360" height="860" loading="lazy" alt="App details panel"><i style="left:61.84%;top:8.6%">1</i><i style="left:83.83%;top:8.6%">2</i><i style="left:57.13%;top:17.91%">3</i><i style="left:95%;top:74.42%">4</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Run it</b>Launch, Force stop or Clear cache.</li>
+          <li><b>Change it</b>Clear data, Disable or Enable, Uninstall. Each asks first. System apps cannot be uninstalled.</li>
+          <li><b>Tabs</b>Info, Permissions (switch each on or off), Components (start an activity or service) and AppOps.</li>
+          <li><b>Download APK</b>Saves the app's install file to your computer.</li>
+        </ol></figcaption>
+      </figure>
+      <div class="note"><p>Clearing a single app's cache needs a newer Android version. On older phones, use <b>Trim all caches</b>.</p></div>
+    </section>
+
+    <section id="files">
+      <h2><svg aria-hidden="true"><use href="#i-files"/></svg>Files</h2>
+      <p>Browse the phone's storage and move files both ways.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Files"><span class="pinned" data-shot="files"><img src="images/screenshots/files.png" width="1360" height="860" loading="lazy" alt="Files page"><i style="left:21.76%;top:6.98%">1</i><i style="left:51.38%;top:6.98%">2</i><i style="left:84%;top:6.98%">3</i><i style="left:92.04%;top:6.98%">4</i><i style="left:18.82%;top:16.05%">5</i><i style="left:29.66%;top:71.92%">6</i><i style="left:93.82%;top:71.92%">7</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Up one folder</b></li>
+          <li><b>Path</b>Type a folder path and press <kbd>Enter</kbd>.</li>
+          <li><b>New folder</b></li>
+          <li><b>Upload</b>Or drag files onto the page. It asks before replacing a file.</li>
+          <li><b>Shortcuts</b>The folders used most.</li>
+          <li><b>Name</b>A folder opens; a file shows a preview.</li>
+          <li><b>More (…)</b>Preview, Download, Folder size, Rename, Move to, Copy to and Delete.</li>
+        </ol></figcaption>
+      </figure>
+
+      <h3>Previews do not download anything</h3>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="File preview"><span class="pinned" data-shot="preview"><img src="images/screenshots/preview.png" width="1360" height="860" loading="lazy" alt="Image preview"><i style="left:21.18%;top:15.14%">1</i><i style="left:24.12%;top:88.35%">2</i><i style="left:73.1%;top:88.35%">3</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>The file</b>Name, size and date.</li>
+          <li><b>Previous and next</b>Step through the other files that can be shown.</li>
+          <li><b>Download</b>The only thing that saves the file to your computer.</li>
+        </ol></figcaption>
+      </figure>
+      <p>Images, video, audio, PDF and text files open in the page, streamed from the phone. Which video and audio formats play depends on your browser. HTML and SVG files are shown as plain text, so a file from the phone cannot run anything.</p>
+      <div class="note warn"><p>Delete cannot be undone. System folders such as <code>/sdcard</code>, <code>/data</code> and <code>/system</code> are protected and cannot be deleted or moved.</p></div>
+    </section>
+
+    <section id="screen">
+      <h2><svg aria-hidden="true"><use href="#i-screen"/></svg>Screen</h2>
+      <p>A still picture of the phone's screen that you can touch. It is taken again after each action.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Screen"><span class="pinned" data-shot="screen"><img src="images/screenshots/screen.png" width="1360" height="860" loading="lazy" alt="Screen page"><i style="left:21.05%;top:51.92%">1</i><i style="left:42.35%;top:6.98%">2</i><i style="left:45.29%;top:6.98%">3</i><i style="left:98.4%;top:8.84%">4</i><i style="left:47.13%;top:35.81%">5</i><i style="left:52.69%;top:45.35%">6</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>The phone's screen</b>Click to tap, drag to swipe, hold to long press.</li>
+          <li><b>Save screenshot</b>Downloads the picture as a PNG.</li>
+          <li><b>Refresh</b>Takes a new picture.</li>
+          <li><b>Buttons</b>Back, Home, Recents, Enter, Delete, volume, Wake, Lock and Power.</li>
+          <li><b>Type on the phone</b>Goes into the field that is selected on the phone. English letters, digits and symbols only.</li>
+          <li><b>Panels</b>Open Notifications or Quick settings, or close them.</li>
+        </ol></figcaption>
+      </figure>
+    </section>
+
+    <section id="live">
+      <h2><svg aria-hidden="true"><use href="#i-live"/></svg>Live view</h2>
+      <p>The screen as moving video, with sound. Press <b>Start live view</b>; starting can take up to 10 seconds. The first time, press <b>Download and continue</b> to fetch the one extra component it needs (the server part of <a href="https://github.com/Genymobile/scrcpy">scrcpy</a>, under 1 MB, checked against a known checksum). It is on the phone only while you watch.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Live view"><span class="pinned" data-shot="live"><img src="images/screenshots/live.png" width="1360" height="860" loading="lazy" alt="Live view page"><i style="left:34.62%;top:47.73%">1</i><i style="left:74.12%;top:23.4%">2</i><i style="left:92.94%;top:28.71%">3</i><i style="left:92.94%;top:33.27%">4</i><i style="left:92.94%;top:37.83%">5</i><i style="left:74.12%;top:43.14%">6</i><i style="left:74.12%;top:47.79%">7</i><i style="left:94.27%;top:47.79%">8</i><i style="left:84.16%;top:52.44%">9</i><i style="left:98.4%;top:57.56%">10</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>The live screen</b>Click to tap and drag to swipe.</li>
+          <li><b>Quality</b>Choose Low on slow Wi-Fi.</li>
+          <li><b>Send sound to this PC</b>Needs Android 11 or newer.</li>
+          <li><b>Mute on this PC</b>Silences the computer without restarting the view.</li>
+          <li><b>Control with the mouse</b>Turn off to watch without touching the phone.</li>
+          <li><b>Stop and Restart</b></li>
+          <li><b>Full screen</b></li>
+          <li><b>Snapshot</b>A still picture of this moment.</li>
+          <li><b>Record</b>The video stays in the browser until you press Download.</li>
+          <li><b>Phone buttons</b>Back, Home, Recents and volume.</li>
+        </ol></figcaption>
+      </figure>
+      <ul>
+        <li>While sound plays on the computer, the phone's own speaker is silent.</li>
+        <li>On Android 11 the phone must be unlocked when you press Start.</li>
+        <li>Many banking and streaming apps show a black picture or play no sound. Android blocks capturing them.</li>
+      </ul>
+    </section>
+
+    <section id="logs">
+      <h2><svg aria-hidden="true"><use href="#i-logs"/></svg>Logs</h2>
+      <p>The phone's running log (<code>logcat</code>), mostly useful when an app misbehaves.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Logs"><span class="pinned" data-shot="logs"><img src="images/screenshots/logs.png" width="1360" height="860" loading="lazy" alt="Logs page"><i style="left:23.27%;top:6.98%">1</i><i style="left:30.1%;top:6.98%">2</i><i style="left:43.65%;top:6.98%">3</i><i style="left:54.83%;top:6.98%">4</i><i style="left:18.82%;top:16.28%">5</i><i style="left:98.4%;top:16.28%">6</i><i style="left:18.82%;top:21.16%">7</i><i style="left:84.58%;top:25.35%">8</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Start / Stop</b></li>
+          <li><b>Which log</b>Main log or Crash log.</li>
+          <li><b>One app only</b>Its package name. The app must be running when you press Start.</li>
+          <li><b>Lowest level</b>V verbose, D debug, I info, W warning, E error, F fatal.</li>
+          <li><b>Search</b>Use <code>|</code> between words to match any of them.</li>
+          <li><b>Presets</b>Crashes, ANRs (app not responding) and React Native.</li>
+          <li><b>Follow newest</b>Turn off to read back without the list moving.</li>
+          <li><b>Save and clear</b>Clear view, Save view and Full dump. <em>Clear phone log</em> erases the log on the phone itself.</li>
+        </ol></figcaption>
+      </figure>
+    </section>
+
+    <section id="developer">
+      <h2><svg aria-hidden="true"><use href="#i-developer"/></svg>Developer</h2>
+      <p>For people who build apps.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Developer"><span class="pinned" data-shot="developer"><img src="images/screenshots/developer.png" width="1360" height="860" loading="lazy" alt="Developer page"><i style="left:20%;top:20.23%">1</i><i style="left:20%;top:25.81%">2</i><i style="left:20%;top:35.03%">3</i><i style="left:29.11%;top:63.23%">4</i><i style="left:20%;top:72.53%">5</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Tools</b>Intents, Launch time, Network and Automation.</li>
+          <li><b>Intent type</b>Deep link, Activity, Service or Broadcast.</li>
+          <li><b>What to send</b>A link, or a component such as <code>com.example/.MainActivity</code>. Extras are <code>key=value</code>, one per line.</li>
+          <li><b>Send</b></li>
+          <li><b>Result</b>The exact <code>adb</code> command and the phone's answer.</li>
+        </ol></figcaption>
+      </figure>
+
+      <h3>Launch time</h3>
+      <p>Give a package and a number of runs from 1 to 10. The app is stopped before each run, so every start is a cold one. You get each time and the average.</p>
+
+      <h3>Network</h3>
+      <p><b>Reverse</b> lets an app on the phone reach a server on your computer through <code>localhost</code>. Use port 8081 for Metro (Expo, React Native). <b>Forward</b> lets your computer reach a server on the phone. You can also ping a host from the phone.</p>
+
+      <h3>Automation</h3>
+      <p>Write one step per line, then press <b>Run script</b>. Lines starting with <code>#</code> are notes. A script can have up to 200 steps and repeat up to 100 times, and you can stop it at any time.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>tap 540 1200</code></td><td>Tap that point of the screen.</td></tr>
+            <tr><td><code>swipe 500 1500 500 500 300</code></td><td>Swipe from the first point to the second in 300 ms. The time is optional.</td></tr>
+            <tr><td><code>text hello</code></td><td>Type into the selected field.</td></tr>
+            <tr><td><code>key home</code></td><td>Press a key: home, back, up, down, left, right, volup, voldown, power, tab, enter, delete, menu, recents, sleep, wake, or a key code number.</td></tr>
+            <tr><td><code>wait 1000</code></td><td>Pause, in milliseconds (at most 60000).</td></tr>
+            <tr><td><code>launch com.example.app</code></td><td>Start an app.</td></tr>
+            <tr><td><code>stop com.example.app</code></td><td>Force stop an app.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2><svg aria-hidden="true"><use href="#i-settings"/></svg>Device settings</h2>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Device settings"><span class="pinned" data-shot="settings"><img src="images/screenshots/settings.png" width="1360" height="860" loading="lazy" alt="Device settings page"><i style="left:59.12%;top:8.84%">1</i><i style="left:98.4%;top:19.49%">2</i><i style="left:98.4%;top:28.71%">3</i><i style="left:92.94%;top:37.92%">4</i><i style="left:59.12%;top:51.42%">5</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>Resolution and density</b>Type new values and press Apply. <em>Reset</em> restores the originals.</li>
+          <li><b>Rotation</b>Automatic, or fixed at an angle.</li>
+          <li><b>Animation speed</b>Off makes the phone feel faster and helps screen tests.</li>
+          <li><b>Switches</b>Stay awake while charging, show touches, show pointer location.</li>
+          <li><b>Power</b>Reboot, Recovery mode or Bootloader.</li>
+        </ol></figcaption>
+      </figure>
+      <div class="note warn"><p>In recovery and bootloader modes <code>adb</code> stops working. Use the phone's buttons to start it normally again.</p></div>
+    </section>
+
+    <section id="permissions">
+      <h2><svg aria-hidden="true"><use href="#i-lock"/></svg>Permissions</h2>
+      <p>Sometimes the phone refuses an action. When the owner of the phone can allow it, the app says so instead of just failing.</p>
+      <figure class="annotated">
+        <div class="window"><button type="button" class="zoom" data-zoom data-caption="Permission request"><span class="pinned" data-shot="permission"><img src="images/screenshots/permission.png" width="1360" height="860" loading="lazy" alt="Permission request dialog"><i style="left:30.59%;top:15.29%">1</i><i style="left:55.87%;top:88.66%">2</i><i style="left:64.64%;top:88.66%">3</i></span></button></div>
+        <figcaption><ol class="legend">
+          <li><b>What was blocked</b>With the switch to turn on for your kind of phone.</li>
+          <li><b>Open on phone</b>Opens Developer options on the phone.</li>
+          <li><b>Try again</b>Repeats the action that was refused.</li>
+        </ol></figcaption>
+      </figure>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Phone</th><th scope="col">Switch in Developer options</th></tr></thead>
+          <tbody>
+            <tr><td>Oppo, Realme, OnePlus</td><td>Disable permission monitoring (at the bottom)</td></tr>
+            <tr><td>Xiaomi, Redmi, POCO</td><td>USB debugging (Security settings). For installing apps, also Install via USB.</td></tr>
+            <tr><td>Vivo, iQOO</td><td>USB debugging (Security settings)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Some things Android never allows without root: private app data, system partitions, and parts of an app that it keeps to itself. The app cannot grant itself anything.</p>
+    </section>
+
+    <section id="trouble">
+      <h2><svg aria-hidden="true"><use href="#i-help"/></svg>Troubleshooting</h2>
+      <details class="qa"><summary>The phone does not appear</summary><ul>
+        <li>Check that Wireless debugging or USB debugging is still on.</li>
+        <li>For Wi-Fi, the phone and computer must be on the same network. For USB, try another cable: some only charge.</li>
+        <li>Press <b>Restart adb</b> on the Connect page and read <b>Activity</b>.</li>
+      </ul></details>
+      <details class="qa"><summary>Scanning the QR code does nothing</summary><ul>
+        <li>The badge at the top should say <b>mDNS ready</b>.</li>
+        <li>Guest, office and public Wi-Fi often block phones from being found. Use the <a href="#connect">pairing code</a> instead.</li>
+        <li>A code lasts 2 minutes. Press <b>New QR code</b>.</li>
+      </ul></details>
+      <details class="qa"><summary>It says “unauthorized”</summary><p>Unlock the phone and tap <b>Allow</b> on the “Allow USB debugging?” prompt. If there is no prompt, press <b>Ask permission again</b>.</p></details>
+      <details class="qa"><summary>It worked yesterday but not today</summary><p>The phone picks a new debugging port now and then, and Wireless debugging can switch off after a restart. Turn it on again, then use <b>Reconnect</b> on the Manual tab.</p></details>
+      <details class="qa"><summary>Taps do nothing on Screen or Live view</summary><p>Your phone maker needs one more switch. See <a href="#permissions">Permissions</a>.</p></details>
+      <details class="qa"><summary>Live view is black, or has no sound</summary><ul>
+        <li>Unlock the phone, then press Start again.</li>
+        <li>For sound: Android 11 or newer, <b>Send sound to this PC</b> on, <b>Mute on this PC</b> off.</li>
+        <li>Protected content stays black on purpose.</li>
+      </ul></details>
+      <details class="qa"><summary>“adb” is not found</summary><p>Install platform-tools, add its folder to your PATH, open a new terminal and check with <code>adb version</code>.</p></details>
+      <details class="qa"><summary>“Port 5177 is in use”</summary><p>The app is probably already running: open <code>http://127.0.0.1:5177</code>. Otherwise set <code>PORT</code> to another number.</p></details>
+    </section>
+
+    <section id="safety">
+      <h2><svg aria-hidden="true"><use href="#i-lock"/></svg>Safety</h2>
+      <ul>
+        <li>This app can erase data and install software on the phone. Read a confirmation before you accept it.</li>
+        <li>The server only listens on your own computer and refuses requests from other websites.</li>
+        <li>There is no login, so any program on your computer can use it, just as it could run <code>adb</code> itself.</li>
+        <li>Turn off USB and Wireless debugging when you are not using them.</li>
+      </ul>
+    </section>
+
+    <section id="words">
+      <h2><svg aria-hidden="true"><use href="#i-info"/></svg>Words used</h2>
+      <dl>
+        <dt>adb</dt><dd>Android Debug Bridge, Google's command-line tool for controlling a phone from a computer.</dd>
+        <dt>Developer options</dt><dd>A hidden part of the phone's settings, unlocked by tapping the build number.</dd>
+        <dt>Pairing</dt><dd>Introducing the computer to the phone once, so the phone trusts it.</dd>
+        <dt>mDNS</dt><dd>How devices announce themselves on a local network.</dd>
+        <dt>APK</dt><dd>The file an Android app is installed from.</dd>
+        <dt>Package name</dt><dd>The unique name of an app, such as <code>com.example.notes</code>.</dd>
+        <dt>Intent and deep link</dt><dd>A message asking Android to open something; a deep link is a web-style address that opens a place inside an app.</dd>
+        <dt>Port forwarding</dt><dd>Making a network port on one device reachable from the other through the adb connection.</dd>
+      </dl>
+    </section>
+
+    <p class="none muted" hidden>Nothing in the guide matches that search.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Home</a> · <a href="https://github.com/Rajeshkumar02/adb-toolkit" data-repo>Source code</a></p>
+    <p>Android is a trademark of Google LLC. This project is not affiliated with Google or Genymobile.</p>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top">↑</button>
+
+<script src="site.js"></script>
+<script>
+  const toc = $('.toc')
+  const sections = $$('article section')
+  const links = new Map($$('a', toc).map((a) => [a.hash.slice(1), a]))
+
+  // The contents list folds away on narrow screens.
+  const wide = matchMedia('(min-width: 62rem)')
+  const fold = () => { toc.open = wide.matches }
+  wide.addEventListener('change', fold)
+  fold()
+  toc.addEventListener('click', (e) => { if (e.target.closest('a') && !wide.matches) toc.open = false })
+
+  // Mark the section being read: the last one whose heading has passed the top third.
+  const spy = () => {
+    const passed = sections.filter((s) => !s.hidden && s.getBoundingClientRect().top < innerHeight / 3)
+    const current = passed.at(-1)?.id
+    for (const [id, link] of links) link.classList.toggle('active', id === current)
+  }
+  addEventListener('scroll', spy, { passive: true })
+  spy()
+
+  // Search shows only the sections that contain the words.
+  const search = $('.search')
+  search.addEventListener('input', () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean)
+    let found = 0
+    for (const section of sections) {
+      const text = section.textContent.toLowerCase()
+      const match = words.every((w) => text.includes(w))
+      section.hidden = !match
+      links.get(section.id).parentElement.hidden = !match
+      if (match) found++
+      for (const answer of $$('details.qa', section)) answer.open = words.length > 0 && words.every((w) => answer.textContent.toLowerCase().includes(w))
+    }
+    // Sections found by searching must not stay waiting for their reveal animation.
+    for (const item of $$('.reveal')) item.classList.add('in')
+    $('.none').hidden = found > 0
+    spy()
+  })
+
+  // Pointing at a number or its explanation lights up both.
+  for (const figure of $$('figure.annotated')) {
+    const pins = $$('.pinned i', figure)
+    const items = $$('ol.legend li', figure)
+    const light = (i, on) => { pins[i]?.classList.toggle('lit', on); items[i]?.classList.toggle('lit', on) }
+    for (const group of [pins, items]) {
+      group.forEach((element, i) => {
+        element.addEventListener('pointerenter', () => light(i, true))
+        element.addEventListener('pointerleave', () => light(i, false))
+      })
+    }
+  }
+</script>
+</body>
+</html>

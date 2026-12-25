@@ -148,7 +148,8 @@ export function FilesPage({ serial }: { serial: string }) {
         <RefreshButton loading={loading} onClick={reload} />
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      {/* One swipeable row on narrow screens. */}
+      <div className="-m-1 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:flex-wrap">
         <Button variant="secondary" size="sm" onClick={() => open(HOME)}>Internal storage</Button>
         {SHORTCUTS.map((name) => (
           <Button key={name} variant="ghost" size="sm" onClick={() => open(`${HOME}/${name}`)}>{name}</Button>
@@ -200,7 +201,7 @@ export function FilesPage({ serial }: { serial: string }) {
               <TableHead className="w-10"><span className="sr-only">Actions</span></TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="stagger-rows">
             {data.entries.map((entry) => {
               const full = join(path, entry.name)
               const Icon = entry.type === "dir" ? FolderIcon : entry.type === "link" ? LinkIcon : FileIcon

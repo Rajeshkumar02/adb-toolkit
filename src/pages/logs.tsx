@@ -96,14 +96,14 @@ export function LogsPage({ serial }: { serial: string }) {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Input className="max-w-64" list="packages" placeholder="One app only (package)" value={pkg} disabled={running} onChange={(e) => setPkg(e.target.value)} />
+        <Input className="sm:max-w-64" list="packages" placeholder="One app only (package)" value={pkg} disabled={running} onChange={(e) => setPkg(e.target.value)} />
         <ToggleGroup type="single" variant="outline" spacing={0} value={minimum} onValueChange={(v) => v && setMinimum(v)} aria-label="Lowest level shown">
           {LEVELS.map((level, i) => <ToggleGroupItem key={level} value={String(i)}>{level}</ToggleGroupItem>)}
         </ToggleGroup>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Input className="min-w-48 flex-1" placeholder="Search. Use | between alternatives." value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Input className="grow basis-full sm:basis-48" placeholder="Search. Use | between alternatives." value={search} onChange={(e) => setSearch(e.target.value)} />
         {PRESETS.map((p) => (
           <Button key={p.label} size="sm" variant={search === p.text ? "secondary" : "ghost"} onClick={() => setSearch(search === p.text ? "" : p.text)}>
             {p.label}

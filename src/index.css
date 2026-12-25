@@ -128,3 +128,33 @@
     @apply font-sans;
     }
 }
+
+/* Motion. All of it is skipped for people who ask their system for less.
+   "backwards" fill leaves no transform behind, so fixed children are not affected. */
+@media (prefers-reduced-motion: no-preference) {
+    .enter,
+    .stagger > *,
+    [data-slot="tabs-content"],
+    [data-slot="alert"],
+    [data-mobile="true"] [data-slot="sidebar-menu-item"] {
+        animation: rise 0.35s ease-out backwards;
+    }
+    /* Rows only fade; table rows do not move reliably. */
+    .stagger-rows > tr {
+        animation: fade 0.3s ease-out backwards;
+    }
+    :is(.stagger, .stagger-rows) > :nth-child(2), [data-mobile="true"] [data-slot="sidebar-menu-item"]:nth-child(2) { animation-delay: 40ms; }
+    :is(.stagger, .stagger-rows) > :nth-child(3), [data-mobile="true"] [data-slot="sidebar-menu-item"]:nth-child(3) { animation-delay: 80ms; }
+    :is(.stagger, .stagger-rows) > :nth-child(4), [data-mobile="true"] [data-slot="sidebar-menu-item"]:nth-child(4) { animation-delay: 120ms; }
+    :is(.stagger, .stagger-rows) > :nth-child(5), [data-mobile="true"] [data-slot="sidebar-menu-item"]:nth-child(5) { animation-delay: 160ms; }
+    :is(.stagger, .stagger-rows) > :nth-child(6), [data-mobile="true"] [data-slot="sidebar-menu-item"]:nth-child(6) { animation-delay: 200ms; }
+    :is(.stagger, .stagger-rows) > :nth-child(n + 7), [data-mobile="true"] [data-slot="sidebar-menu-item"]:nth-child(n + 7) { animation-delay: 240ms; }
+    /* Bars fill up from empty when they first appear. */
+    [data-slot="progress-indicator"] {
+        animation: fill 0.7s ease-out backwards;
+    }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes fill { from { transform: translateX(-100%); } }

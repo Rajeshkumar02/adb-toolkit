@@ -88,7 +88,7 @@ export function ScreenPage({ serial }: { serial: string }) {
             src={image}
             alt="Phone screen. Click to tap, drag to swipe, hold to long press."
             draggable={false}
-            className="max-h-[75vh] w-auto max-w-full cursor-crosshair touch-none rounded-2xl border select-none"
+            className="max-h-[75vh] w-auto max-w-full cursor-crosshair touch-none rounded-2xl border select-none motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-300"
             {...gesture}
           />
         ) : (
