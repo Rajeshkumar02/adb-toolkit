@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" width="240" height="340" role="img" aria-label="About phone screen with Build number highlighted" font-family="'Segoe UI',system-ui,Roboto,sans-serif">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+.tap { transform-box: fill-box; transform-origin: center; animation: taps 8s linear infinite; }
+@keyframes taps { 0% { opacity: 0; } 0.1% { opacity: .55; transform: scale(.4); } 8% { opacity: 0; transform: scale(2); } 10.1% { opacity: .55; transform: scale(.4); } 18% { opacity: 0; transform: scale(2); } 20.1% { opacity: .55; transform: scale(.4); } 28% { opacity: 0; transform: scale(2); } 30.1% { opacity: .55; transform: scale(.4); } 38% { opacity: 0; transform: scale(2); } 40.1% { opacity: .55; transform: scale(.4); } 48% { opacity: 0; transform: scale(2); } 50.1% { opacity: .55; transform: scale(.4); } 58% { opacity: 0; transform: scale(2); } 60.1% { opacity: .55; transform: scale(.4); } 68% { opacity: 0; transform: scale(2); } 100% { opacity: 0; } }
+.toast { animation: toast 8s ease-out infinite; }
+@keyframes toast { 0%, 70% { opacity: 0; transform: translateY(8px); } 75%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+}
+</style>
 <rect x="2" y="2" width="236" height="336" rx="28" fill="#27272a"/>
 <rect x="10" y="10" width="220" height="320" rx="20" fill="#ffffff"/>
 <rect x="92" y="16" width="56" height="7" rx="3.5" fill="#27272a"/>
 <text x="22" y="52" font-size="20" fill="#2563eb" >‹</text><text x="38" y="50" font-size="14" fill="#18181b" font-weight="700">About phone</text>
 <text x="28" y="87" font-size="11.5" fill="#18181b" >Device name</text><text x="28" y="103" font-size="9.5" fill="#71717a" >My phone</text><text x="28" y="139" font-size="11.5" fill="#18181b" >Android version</text><text x="28" y="155" font-size="9.5" fill="#71717a" >14</text><rect x="18" y="172" width="204" height="46" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="28" y="191" font-size="11.5" fill="#18181b" font-weight="600">Build number</text><text x="28" y="207" font-size="9.5" fill="#71717a" >TP1A.220624.014</text><text x="28" y="246" font-size="11.5" fill="#a1a1aa" >Status</text>
 <rect x="24" y="284" width="192" height="30" rx="15" fill="#2563eb"/><text x="120" y="303" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">Tap Build number 7 times</text>
+<circle class="tap" cx="186" cy="195" r="10" fill="#2563eb" opacity="0"/>
+<g class="toast" opacity="0"><rect x="34" y="236" width="172" height="28" rx="14" fill="#18181b"/><text x="120" y="254" font-size="11" fill="#fff" text-anchor="middle">You are now a developer!</text></g>
 </svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ADB Toolkit">
+  <title>ADB Toolkit</title>
+  <defs>
+    <linearGradient id="adb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset=".55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#adb)"/>
+  <!-- A command prompt on the computer, bridged to the phone. -->
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.5 38l8 7-8 7"/>
+    <rect x="32.5" y="24" width="21" height="31" rx="6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="14" cy="28" r="2.6"/>
+    <circle cx="19.5" cy="17" r="2.8"/>
+    <circle cx="28.5" cy="11" r="3"/>
+    <circle cx="38" cy="11.5" r="3"/>
+    <circle cx="43" cy="47.5" r="2.6"/>
+  </g>
+</svg>
